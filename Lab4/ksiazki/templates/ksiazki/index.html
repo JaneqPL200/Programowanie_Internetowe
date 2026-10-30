@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteka – katalog książek</title>
+  <link rel="stylesheet" href="{% static 'ksiazki/style.css' %}">
+</head>
+<body>
+  <header class="top">
+    <h1>Biblioteka</h1>
+    <p>Katalog książek pobierany na żądanie z bazy danych przez API Django.</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Pobieranie danych">
+      <label for="filter-available">Dostępność</label>
+      <select id="filter-available">
+        <option value="">Wszystkie</option>
+        <option value="true">Tylko dostępne</option>
+        <option value="false">Tylko niedostępne</option>
+      </select>
+      <button id="load-btn" type="button">Wczytaj dane</button>
+    </section>
+
+    <p id="status-loading" class="status" role="status" hidden>Ładowanie danych…</p>
+    <p id="status-error" class="status error" role="alert" hidden></p>
+    <p id="status-empty" class="status" hidden>Brak książek spełniających wybrany filtr.</p>
+    <p id="summary" class="summary" hidden></p>
+
+    <ul id="results" class="results"></ul>
+  </main>
+
+  <script src="{% static 'ksiazki/app.js' %}"></script>
+</body>
+</html>
