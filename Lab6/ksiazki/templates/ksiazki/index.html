@@ -1,0 +1,171 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Biblioteka książek</title>
+
+    <link rel="stylesheet" href="{% static 'ksiazki/style.css' %}">
+</head>
+
+<body>
+
+    <header class="top">
+        <h1>Biblioteka książek</h1>
+        <p>Przeglądaj i dodawaj książki do biblioteki.</p>
+    </header>
+
+    <main>
+
+        <section class="add-book-section">
+            <h2>Dodaj nową książkę</h2>
+
+            <form id="item-form">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="tytul">Tytuł:</label>
+                    <input
+                        type="text"
+                        id="tytul"
+                        name="tytul"
+                        maxlength="200"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="autor">Autor:</label>
+                    <input
+                        type="text"
+                        id="autor"
+                        name="autor"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="opis">Opis:</label>
+                    <textarea
+                        id="opis"
+                        name="opis"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="rok_wydania">Rok wydania:</label>
+                    <input
+                        type="number"
+                        id="rok_wydania"
+                        name="rok_wydania"
+                        min="1"
+                        max="9999"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cena">Cena (zł):</label>
+                    <input
+                        type="number"
+                        id="cena"
+                        name="cena"
+                        min="0"
+                        max="9999.99"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="kategoria">Kategoria:</label>
+
+                    <select
+                        id="kategoria"
+                        name="kategoria"
+                        required
+                    >
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Science Fiction">Science Fiction</option>
+                        <option value="Kryminał">Kryminał</option>
+                        <option value="Romans">Romans</option>
+                        <option value="Klasyka">Klasyka</option>
+                        <option value="Inne" selected>Inne</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dostepna">Dostępność:</label>
+                    <select
+                        id="dostepna"
+                        name="dostepna"
+                        required
+                    >
+                        <option value="true" selected>Dostępna</option>
+                        <option value="false">Niedostępna</option>
+                    </select>
+                </div>
+                <button type="submit" id="addButton">
+                    Dodaj książkę
+                </button>
+            </form>
+            <p id="form-message" role="status" aria-live="polite"></p>
+        </section>
+        <section class="controls">
+            <div class="filter-group">
+                <label for="filter">Dostępność:</label>
+                <select id="filter">
+                    <option value="all">Wszystkie</option>
+                    <option value="true">Dostępne</option>
+                    <option value="false">Niedostępne</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="categoryFilter">Kategoria:</label>
+                <select id="categoryFilter">
+                    <option value="all">Wszystkie kategorie</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Science Fiction">Science Fiction</option>
+                    <option value="Kryminał">Kryminał</option>
+                    <option value="Romans">Romans</option>
+                    <option value="Klasyka">Klasyka</option>
+                    <option value="Inne">Inne</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="sortFilter">Sortowanie:</label>
+                <select id="sortFilter">
+                    <option value="tytul">Tytuł A-Z</option>
+                    <option value="-tytul">Tytuł Z-A</option>
+                    <option value="cena">Cena rosnąco</option>
+                    <option value="-cena">Cena malejąco</option>
+                    <option value="rok_wydania">Najstarsze wydania</option>
+                    <option value="-rok_wydania">Najnowsze wydania</option>
+                    <option value="-data_dodania">Ostatnio dodane</option>
+                    <option value="data_dodania">Najwcześniej dodane</option>
+                </select>
+            </div>
+            <button id="loadButton" type="button">
+                Wczytaj dane
+            </button>
+        </section>
+        <p id="loading" class="loading hidden">
+        </p>
+        <p id="error" class="error hidden"></p>
+        <section id="books" class="books">
+        </section>
+    </main>
+    <footer>
+        <p>Biblioteka książek – Jan Tomczak</p>
+    </footer>
+    <script src="{% static 'ksiazki/script.js' %}"></script>
+</body>
+</html>
