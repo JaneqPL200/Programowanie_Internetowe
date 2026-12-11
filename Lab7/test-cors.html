@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test CORS</title>
+</head>
+<body>
+
+    <h1>Test komunikacji CORS</h1>
+
+    <button id="check">Sprawdź CORS</button>
+
+    <pre id="result">Oczekiwanie na test...</pre>
+
+    <script>
+        document.querySelector('#check').onclick = async () => {
+            const result = document.querySelector('#result');
+
+            try {
+                const response = await fetch(
+                    'http://127.0.0.1:8000/api/cors-test/'
+                );
+
+                const data = await response.json();
+
+                result.textContent = JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                result.textContent =
+                    'Błąd odczytu odpowiedzi: ' + error;
+            }
+        };
+    </script>
+
+</body>
+</html>
